@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JC Internal Knowledge Hub</title>
+
+<style>
+:root{
+  --cocoa:#3b2a20;
+  --cocoa2:#5b4232;
+  --gold:#c8a24a;
+  --gold2:#f1d58a;
+  --cream:#fbf7ef;
+  --text:#241b16;
+  --muted:#7b6b60;
+  --line:#eadfca;
+  --shadow:0 16px 35px rgba(80,55,32,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  background:radial-gradient(circle at top right,rgba(215,161,141,.28),transparent 32%),linear-gradient(135deg,#fffaf4,#f4eadf);
+  color:var(--text);
+}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:290px;background:linear-gradient(180deg,#2a1c15,#4a3326 60%,#2b1d16);
+  color:white;padding:24px 18px;box-shadow:8px 0 30px rgba(36,27,22,.16);
+}
+.brand{display:flex;align-items:center;gap:12px;padding:8px 10px 28px;border-bottom:1px solid rgba(255,255,255,.13);margin-bottom:22px}
+.brand img{width:54px;height:54px;object-fit:contain;border-radius:16px;background:#fff8e7;padding:5px}
+.brand h2{margin:0;font-size:18px;color:#ffe7a6}
+.brand p{margin:4px 0 0;font-size:11px;opacity:.72}
+.menu-title{font-size:11px;letter-spacing:.14em;color:#e4c780;margin:20px 12px 8px;text-transform:uppercase}
+.menu button{
+  width:100%;border:0;background:transparent;color:#fff8eb;text-align:left;
+  padding:13px 14px;border-radius:16px;margin:5px 0;cursor:pointer;font-weight:800;transition:.22s;
+}
+.menu button:hover,.menu button.active{background:linear-gradient(135deg,#c8a24a,#f1d58a);color:#20150f;box-shadow:0 10px 24px rgba(200,162,74,.26)}
+.main{flex:1;padding:30px;overflow:auto}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;gap:18px}
+.topbar h1{margin:0;font-size:30px;color:#2a1c15;font-family:Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+.topbar p{margin:7px 0 0;color:var(--muted)}
+.status-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.72);border:1px solid rgba(200,162,74,.35);border-radius:999px;padding:10px 14px;color:#7a5719;font-size:12px;font-weight:900;box-shadow:0 8px 22px rgba(70,45,25,.08);backdrop-filter:blur(10px)}
+.dot{width:8px;height:8px;border-radius:50%;background:#47b881}
+.dot.error{background:#d9534f}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:20px 0 22px}
+.card,.panel{background:rgba(255,255,255,.82);border:1px solid rgba(234,223,202,.95);border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.card{padding:22px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;right:-28px;top:-28px;width:90px;height:90px;background:radial-gradient(circle,rgba(241,213,138,.42),transparent 65%)}
+.card h3{margin:0 0 10px;color:#7b6b60;font-size:13px}
+.card .num{font-size:32px;font-weight:950;color:#2a1c15}
+.card small{color:#9b7620;font-weight:900}
+.panel{padding:24px;margin-bottom:22px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.panel-head h2{margin:0;color:#2a1c15;font-family:Georgia,'Times New Roman',serif}
+.panel-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service-card{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(248,240,230,.85));border:1px solid rgba(200,162,74,.28);border-radius:24px;padding:20px;box-shadow:0 14px 30px rgba(72,47,28,.08);transition:.22s}
+.service-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(120,80,32,.16);border-color:rgba(200,162,74,.58)}
+.service-icon{width:44px;height:44px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#5b4232,#c8a24a);color:#fff7e5;font-size:20px;margin-bottom:14px}
+.service-card h3{margin:0 0 8px;color:#2d2018;font-size:17px}
+.service-card p{margin:0 0 14px;color:#7b6b60;line-height:1.45;font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(200,162,74,.32);background:rgba(251,247,239,.65);color:#7a5719;border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:900;backdrop-filter:blur(8px)}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px;margin-bottom:18px}
+input,select{width:100%;border:1px solid var(--line);border-radius:15px;padding:13px 14px;background:#fffdf8;outline:none;color:#2a1c15}
+.btn{border:0;border-radius:15px;padding:13px 18px;background:linear-gradient(135deg,#5b4232,#c8a24a,#f1d58a);color:#fffaf0;font-weight:950;cursor:pointer;box-shadow:0 10px 20px rgba(120,80,32,.12)}
+.btn.secondary{background:linear-gradient(135deg,#fffaf0,#f2e6d6);color:#6e4d1a;border:1px solid rgba(200,162,74,.4)}
+.table-wrap{overflow:auto;border-radius:18px;border:1px solid #f1e7d6}
+table{width:100%;border-collapse:collapse}
+th{
+  background:#fbf4ea;
+  color:#6c4e18;
+  text-align:left;
+  padding:14px 16px;
+  font-size:13px;
+  white-space:pre-line;
+  line-height:1.5;
+}
+td{
+  padding:14px 16px;
+  border-bottom:1px solid #f1e7d6;
+  vertical-align:top;
+  font-size:14px;
+  line-height:1.6;
+  white-space:pre-line;
+  word-break:break-word;
+  min-width:160px;
+}
+.badge{display:inline-block;padding:5px 10px;border-radius:999px;background:#fbefd0;color:#7a5a12;font-weight:950;font-size:12px}
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.result{margin-top:14px;background:#fbf7ec;border:1px solid var(--line);border-radius:16px;padding:16px;font-weight:900;color:#684d13}
+.hidden{display:none}
+.empty{padding:26px;text-align:center;color:#8a7a6f;background:#fffaf3;border:1px dashed #ddcda9;border-radius:18px}
+
+.bank-info-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:10px 0 18px;
+  flex-wrap:wrap;
+}
+.bank-info-count{
+  background:#fff7e5;
+  border:1px solid rgba(200,162,74,.35);
+  color:#7a5719;
+  padding:9px 13px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:950;
+}
+.bank-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:16px;
+}
+.bank-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(250,241,226,.88));
+  border:1px solid rgba(200,162,74,.28);
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 14px 28px rgba(72,47,28,.08);
+  transition:.2s;
+}
+.bank-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(200,162,74,.58);
+  box-shadow:0 18px 36px rgba(120,80,32,.14);
+}
+.bank-card-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+.bank-logo{
+  width:46px;
+  height:46px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#5b4232,#c8a24a);
+  color:#fff8e6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:950;
+  letter-spacing:.03em;
+  flex:0 0 auto;
+}
+.bank-card h3{
+  margin:0;
+  font-size:17px;
+  color:#2a1c15;
+}
+.bank-card small{
+  color:#8b735e;
+  font-weight:800;
+}
+.bank-detail-list{
+  display:grid;
+  gap:9px;
+}
+.bank-detail-row{
+  background:rgba(255,250,243,.75);
+  border:1px solid rgba(234,223,202,.8);
+  border-radius:14px;
+  padding:10px 12px;
+}
+.bank-detail-row b{
+  display:block;
+  color:#7a5719;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  margin-bottom:4px;
+}
+.bank-detail-row span{
+  white-space:pre-line;
+  line-height:1.55;
+  color:#2d2018;
+}
+
+
+.bank-summary-page.hidden-bank-summary{display:none;}
+.bank-detail-page{display:none;}
+.bank-detail-page.active{display:block;}
+.bank-back-btn{
+  border:0;border-radius:14px;padding:11px 16px;
+  background:linear-gradient(135deg,#fffaf0,#f2e6d6);
+  color:#6e4d1a;border:1px solid rgba(200,162,74,.42);
+  font-weight:950;cursor:pointer;margin-bottom:16px;
+}
+.bank-hero{
+  background:linear-gradient(135deg,#3b2a20,#6f523e,#c8a24a);
+  color:#fff8e6;border-radius:24px;padding:22px;margin-bottom:18px;
+  box-shadow:0 16px 34px rgba(72,47,28,.16);
+}
+.bank-hero h2{margin:0;font-size:26px;font-family:Georgia,'Times New Roman',serif;}
+.bank-hero p{margin:6px 0 0;opacity:.86;}
+.bank-card{cursor:pointer;}
+.bank-card-count{
+  margin-left:auto;background:#fff3d4;color:#7a5719;
+  border:1px solid rgba(200,162,74,.35);
+  padding:6px 10px;border-radius:999px;font-weight:950;font-size:12px;
+}
+.bank-card-preview{
+  margin-top:12px;color:#7b6b60;font-size:13px;
+  line-height:1.6;white-space:pre-line;
+}
+.bank-card-footer{
+  margin-top:14px;color:#8a6418;font-size:12px;font-weight:950;
+}
+
+@media(max-width:1000px){.app{flex-direction:column}.sidebar{width:100%}.cards,.service-grid,.tool-grid,.filters{grid-template-columns:1fr}.topbar{flex-direction:column}}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="jc-logo.png" onerror="this.style.display='none'">
+      <div><h2>JC Internal Hub</h2><p>Loan · Insurance · Bank Data</p></div>
+    </div>
+    <div class="menu">
+      <div class="menu-title">Main</div>
+      <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+      <div class="menu-title">Knowledge</div>
+      <button onclick="openType('SME Loan',this)">SME Loan Knowledge</button>
+      <button onclick="openType('Personal Loan',this)">Personal Loan Knowledge</button>
+      <button onclick="openType('Basic Loan',this)">Basic Knowledge Loan</button>
+      <button onclick="openType('Insurance',this)">Basic Knowledge Insurance</button>
+      <div class="menu-title">Bank</div>
+      <button onclick="openType('Banker Contact',this)">Banker Contact</button>
+      <button onclick="openType('Bank Info',this)">Bank Info</button>
+      <div class="menu-title">Tools</div>
+      <button onclick="showPage('tools',this)">Internal Tools</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>JC Internal Knowledge Hub</h1>
+        <p>Master Google Sheet · Internal Service & Banking Knowledge System</p>
+      </div>
+      <div class="status-pill"><span id="statusDot" class="dot"></span><span id="syncStatus">Connecting...</span></div>
+    </div>
+
+    <section id="dashboard" class="page">
+      <div class="cards">
+        <div class="card"><h3>Total Records</h3><div class="num" id="total">0</div><small>All Master Sheet Data</small></div>
+        <div class="card"><h3>SME Loan Records</h3><div class="num" id="sme">0</div><small>Business Financing</small></div>
+        <div class="card"><h3>Personal Loan Records</h3><div class="num" id="personal">0</div><small>Consumer Financing</small></div>
+        <div class="card"><h3>Bank Records</h3><div class="num" id="bankRecords">0</div><small>Contacts + Info</small></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Services We Have</h2><p>Internal service categories for case packaging and customer support.</p></div>
+          <button class="btn secondary" onclick="refreshCurrentPage()">Refresh</button>
+        </div>
+        <div class="service-grid">
+          <div class="service-card"><div class="service-icon">💼</div><h3>SME Loan Service</h3><p>Business financing, working capital, company profile and SSM case support.</p><span class="tag">Business Banking</span></div>
+          <div class="service-card"><div class="service-icon">👤</div><h3>Personal Loan Service</h3><p>Cash solution, salary profile, commitment restructuring and personal financing.</p><span class="tag">Consumer Banking</span></div>
+          <div class="service-card"><div class="service-icon">🏠</div><h3>Refinance Service</h3><p>Mortgage restructuring, cash out planning, lower rate and debt consolidation.</p><span class="tag">Mortgage</span></div>
+          <div class="service-card"><div class="service-icon">💰</div><h3>Saving Fund</h3><p>Saving preparation, source of fund support and approval preparation.</p><span class="tag">Support Service</span></div>
+          <div class="service-card"><div class="service-icon">📊</div><h3>Build Profile</h3><p>Income structuring, DSR planning, CCRIS arrangement and case packaging.</p><span class="tag">Profile Analysis</span></div>
+          <div class="service-card"><div class="service-icon">📋</div><h3>Financial Review</h3><p>Commitment checking, CCRIS review, repayment pattern and customer assessment.</p><span class="tag">Internal Review</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Latest Updates</h2><p>Latest records loaded from your Master Google Sheet.</p></div>
+          <button class="btn" onclick="showDatabaseAll()">View All</button>
+        </div>
+        <div id="latestTable"></div>
+      </div>
+    </section>
+
+    <section id="database" class="page hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2 id="databaseTitle">Knowledge Database</h2><p id="databaseSub">Search and filter current selected database.</p></div>
+          <button class="btn" onclick="refreshCurrentPage()">Refresh</button>
+        </div>
+        <div class="filters">
+          <input id="search" placeholder="Search bank / keyword / question / PIC..." oninput="renderTable()">
+          <select id="typeFilter" onchange="renderTable()">
+            <option value="">All Type</option>
+            <option>SME Loan</option><option>Personal Loan</option><option>Basic Loan</option><option>Insurance</option><option>Banker Contact</option><option>Bank Info</option>
+          </select>
+          <select id="categoryFilter" onchange="renderTable()">
+            <option value="">All Category</option>
+            <option>Eligibility</option><option>Documents</option><option>Charges</option><option>Settlement</option><option>Basic</option><option>Contact</option><option>Bank Info</option>
+          </select>
+          <button class="btn secondary" onclick="clearFilter()">Clear</button>
+        </div>
+        <div id="dataTable"></div>
+      </div>
+    </section>
+
+    <section id="tools" class="page hidden">
+      <div class="tool-grid">
+        <div class="panel">
+          <h2>Consultation Fee Calculator</h2><br>
+          <select id="feeType"><option value="personal">Personal Loan</option><option value="sme">SME Loan</option><option value="pump">Pump Saving</option><option value="settlement">Settlement</option></select><br><br>
+          <input id="amount" type="number" placeholder="Enter amount"><br><br>
+          <button class="btn" onclick="calcFee()">Calculate</button>
+          <div class="result" id="feeResult">Result will show here</div>
+        </div>
+        <div class="panel">
+          <h2>Quick Eligibility Checker</h2><br>
+          <input id="income" type="number" placeholder="Monthly Income"><br><br>
+          <input id="commitment" type="number" placeholder="Monthly Commitment"><br><br>
+          <button class="btn" onclick="checkEligibility()">Check</button>
+          <div class="result" id="eligibilityResult">Result will show here</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbydA6Rs6LwMF7Fp-Y5Y5zJVBlEvi85S1RevGPnfKISirTIvM0BUYC4ZFF6kKgiuglHwMw/exec";
+const PAGE_HISTORY = [];
+let currentPage = "dashboard";
+let currentType = "";
+let raw = {};
+let data = [];
+
+const typeMap = {
+  "SME Loan": "smeLoan",
+  "Personal Loan": "personalLoan",
+  "Basic Loan": "basicLoan",
+  "Insurance": "insurance",
+  "Banker Contact": "bankerContact",
+  "Bank Info": "bankInfo"
+};
+
+function setStatus(text, isError=false){
+  syncStatus.innerText = text;
+  statusDot.classList.toggle("error", isError);
+}
+
+function normalizeRow(row, type){
+  const get = (...keys) => {
+    for(const k of keys){
+      if(row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") return row[k];
+    }
+    return "";
+  };
+  return {
+    ID: get("ID","Id","No","No."),
+    Type: type,
+    Bank: get("Bank","Bank Name","BankName"),
+    Category: get("Category","Type","Specialty","Product"),
+    Question: get("Question","Title","Topic","PIC Name","PIC","Name","Contact Person"),
+    Answer: get("Answer","Details","Remark","Remarks","Info","Contact","Phone","Gmail","Email"),
+    Charges: get("Charges","Fees","Service Fee","Panel","Full Panel","Adhoc Panel"),
+    UpdatedDate: get("UpdatedDate","Updated Date","Last Updated","Date","Update Date"),
+    _raw: row
+  };
+}
+
+function buildData(){
+  data = [];
+  Object.entries(typeMap).forEach(([type,key])=>{
+    const rows = Array.isArray(raw[key]) ? raw[key] : [];
+    rows.forEach(row=>data.push(normalizeRow(row,type)));
+  });
+}
+
+function loadFromGoogleSheet(){
+  setStatus("Loading Google Sheet...");
+  const callbackName = "jcCallback_" + Date.now();
+  let completed = false;
+
+  const timeout = setTimeout(function(){
+    if(completed) return;
+    completed = true;
+    setStatus("Google Sheet No Response - Check Apps Script doGet / Deploy", true);
+    const old = document.getElementById(callbackName);
+    if(old) old.remove();
+    try{ delete window[callbackName]; }catch(e){}
+  }, 12000);
+
+  window[callbackName] = function(payload){
+    if(completed) return;
+    completed = true;
+    clearTimeout(timeout);
+    try{
+      raw = payload || {};
+      buildData();
+      updateDashboard();
+      renderLatest();
+      renderTable();
+      setStatus("Google Sheet Synced");
+    }catch(err){
+      console.error(err);
+      setStatus("Data Format Error - Sheet header / JSON format issue", true);
+    }finally{
+      try{ delete window[callbackName]; }catch(e){}
+      const old = document.getElementById(callbackName);
+      if(old) old.remove();
+    }
+  };
+
+  const script = document.createElement("script");
+  script.id = callbackName;
+  script.src = APPS_SCRIPT_WEB_APP_URL + "?callback=" + callbackName + "&v=" + Date.now();
+
+  script.onerror = function(){
+    if(completed) return;
+    completed = true;
+    clearTimeout(timeout);
+    setStatus("Google Sheet Load Failed - Apps Script URL / Permission issue", true);
+    renderLatest();
+    renderTable();
+    try{ delete window[callbackName]; }catch(e){}
+    script.remove();
+  };
+
+  document.body.appendChild(script);
+}
+
+function showPage(id,btn,push=true){
+  if(push && currentPage !== id) PAGE_HISTORY.push(currentPage);
+  currentPage = id;
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+}
+
+function openType(type,btn){
+  currentType = type;
+  showPage("database",btn,true);
+  typeFilter.value = type;
+  databaseTitle.innerText = type;
+  databaseSub.innerText = "Data loaded directly from your Master Google Sheet tab: " + type;
+  renderTable();
+}
+
+function showDatabaseAll(){
+  currentType = "";
+  showPage("database",null,true);
+  typeFilter.value = "";
+  databaseTitle.innerText = "Knowledge Database";
+  databaseSub.innerText = "All master sheet data combined.";
+  renderTable();
+}
+
+function filtered(){
+  const s=(search?.value||"").toLowerCase();
+  const t=typeFilter?.value||"";
+  const c=categoryFilter?.value||"";
+  return data.filter(x=>{
+    const text = JSON.stringify(x).toLowerCase();
+    return (!s || text.includes(s)) && (!t || x.Type === t) && (!c || x.Category === c);
+  });
+}
+
+function renderTable(){
+  const holder = document.getElementById("dataTable");
+  if(!holder) return;
+  const arr = filtered();
+
+  if((typeFilter?.value || currentType) === "Bank Info"){
+    holder.innerHTML = bankInfoHTML(arr);
+    return;
+  }
+
+  holder.innerHTML = tableHTML(arr);
+}
+
+function renderLatest(){
+  const latest = [...data].filter(x => x.ID || x.Bank || x.Question || x.Answer).slice(0,8);
+  latestTable.innerHTML = tableHTML(latest);
+}
+
+
+
+function bankInfoHTML(arr){
+  if(!arr || !arr.length) return `<div class="empty">No bank info found. Please check your Bank Info sheet header row.</div>`;
+
+  const getRaw = (x, names) => {
+    const rawObj = x._raw || {};
+    for(const n of names){
+      if(rawObj[n] !== undefined && rawObj[n] !== null && String(rawObj[n]).trim() !== "") return rawObj[n];
+    }
+    return "";
+  };
+
+  const bankName = (x) => {
+    return String(getRaw(x,["Bank","Bank Name","Name"]) || x.Bank || "").trim() || "Unknown Bank";
+  };
+
+  const groups = {};
+  arr.forEach(row => {
+    const displayBank = bankName(row);
+    const key = displayBank.toLowerCase().replace(/\s+/g," ").trim();
+    if(!groups[key]) groups[key] = { bank: displayBank, rows: [] };
+    groups[key].rows.push(row);
+  });
+
+  const banks = Object.values(groups).sort((a,b)=>a.bank.localeCompare(b.bank));
+
+  return `
+    <div id="bankSummaryPage" class="bank-summary-page">
+      <div class="bank-info-toolbar">
+        <div class="bank-info-count">${banks.length} Banks</div>
+        <div class="bank-info-count">${arr.length} Total Bank Info</div>
+      </div>
+
+      <div class="bank-grid">
+        ${banks.map(group=>{
+          const bank = group.bank;
+          const shortName = String(bank).trim().slice(0,3).toUpperCase();
+          const previewItems = group.rows.slice(0,5).map(x=>{
+            const title = getRaw(x,["Title","Question","Topic","Category"]) || x.Question || x.Category || "Info";
+            return "• " + title;
+          });
+          if(group.rows.length > 5) previewItems.push(`+${group.rows.length - 5} more`);
+          const preview = previewItems.join("\\n");
+
+          return `
+            <div class="bank-card" onclick="openBankDetail('${safeAttr(bank)}')">
+              <div class="bank-card-head">
+                <div class="bank-logo">${safe(shortName)}</div>
+                <div>
+                  <h3>${safe(bank.toUpperCase())}</h3>
+                  <small>Click to view all info</small>
+                </div>
+                <div class="bank-card-count">${group.rows.length}</div>
+              </div>
+              <div class="bank-card-preview">${safe(preview)}</div>
+              <div class="bank-card-footer">View all ${group.rows.length} records →</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+
+    <div id="bankDetailPage" class="bank-detail-page">
+      <button class="bank-back-btn" onclick="closeBankDetail()">← Back to Bank List</button>
+      <div id="bankDetailContent"></div>
+    </div>
+  `;
+}
+
+function openBankDetail(bank){
+  const arr = filtered().filter(x=>{
+    const rawObj = x._raw || {};
+    const b = rawObj["Bank"] || rawObj["Bank Name"] || rawObj["Name"] || x.Bank || "";
+    return String(b).trim().toLowerCase().replace(/\s+/g," ") === String(bank).trim().toLowerCase().replace(/\s+/g," ");
+  });
+
+  const summary = document.getElementById("bankSummaryPage");
+  const detail = document.getElementById("bankDetailPage");
+  const content = document.getElementById("bankDetailContent");
+  if(!summary || !detail || !content) return;
+
+  summary.classList.add("hidden-bank-summary");
+  detail.classList.add("active");
+
+  content.innerHTML = `
+    <div class="bank-hero">
+      <h2>${safe(String(bank).toUpperCase())}</h2>
+      <p>${arr.length} records from Google Sheet</p>
+    </div>
+    ${tableHTML(arr)}
+  `;
+}
+
+function closeBankDetail(){
+  const summary = document.getElementById("bankSummaryPage");
+  const detail = document.getElementById("bankDetailPage");
+  if(summary) summary.classList.remove("hidden-bank-summary");
+  if(detail) detail.classList.remove("active");
+}
+
+function safeAttr(v){
+  return String(v || "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+
+function tableHTML(arr){
+  if(!arr || !arr.length) return `<div class="empty">No data found. Please check Apps Script deployment + Google Sheet tab names + first header row.</div>`;
+  return `<div class="table-wrap"><table><thead><tr><th>ID</th><th>Type</th><th>Bank</th><th>Category</th><th>Question / PIC / Topic</th><th>Answer / Details / Contact</th><th>Charges / Panel</th><th>Updated</th></tr></thead><tbody>${arr.map(x=>`<tr><td>${safe(x.ID)}</td><td><span class="badge">${safe(x.Type)}</span></td><td>${safe(x.Bank)}</td><td>${safe(x.Category)}</td><td>${safe(x.Question)}</td><td>${safe(x.Answer)}</td><td>${safe(x.Charges)}</td><td>${safe(x.UpdatedDate)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function safe(v){
+  if(v === undefined || v === null) return "";
+  return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+
+function updateDashboard(){
+  total.innerText = data.length;
+  sme.innerText = data.filter(x=>x.Type==="SME Loan").length;
+  personal.innerText = data.filter(x=>x.Type==="Personal Loan").length;
+  bankRecords.innerText = data.filter(x=>x.Type==="Banker Contact" || x.Type==="Bank Info").length;
+}
+
+function clearFilter(){
+  search.value="";
+  categoryFilter.value="";
+  typeFilter.value=currentType || "";
+  renderTable();
+}
+
+function refreshCurrentPage(){ loadFromGoogleSheet(); }
+
+function goBack(){
+  const prev = PAGE_HISTORY.pop();
+  if(!prev) return;
+  currentPage = prev;
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  document.getElementById(prev).classList.remove("hidden");
+}
+
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") goBack(); });
+
+function calcFee(){
+  let type=feeType.value, amt=Number(amount.value||0), fee=0;
+  if(type==="personal"){ if(amt<=50000) fee=amt*.15; else if(amt<=100000) fee=amt*.10; else if(amt<=200000) fee=amt*.08; else fee=amt*.06; fee=Math.max(fee,3000); }
+  if(type==="sme"){ fee=amt<=200000 ? amt*.10 : amt*.08; fee=Math.max(fee,5000); }
+  if(type==="pump") fee=Math.max(amt*.05,2000);
+  if(type==="settlement") fee=amt*.05;
+  feeResult.innerText="Estimated Fee: RM " + fee.toLocaleString();
+}
+
+function checkEligibility(){
+  let inc=Number(income.value||0), com=Number(commitment.value||0);
+  let available=(inc*.7)-com;
+  eligibilityResult.innerText = available>0 ? "Can proceed. Estimated installment: RM " + available.toLocaleString() : "High commitment. Need restructure support.";
+}
+
+loadFromGoogleSheet();
+</script>
+</body>
+</html>
