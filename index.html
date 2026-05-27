@@ -213,7 +213,301 @@ td{
   margin-top:14px;color:#8a6418;font-size:12px;font-weight:950;
 }
 
+
+/* Extra compact print mode - target 1 page */
+@media print{
+  @page{size:A4;margin:8mm!important;}
+  #agreementPreview{
+    max-width:none!important;
+    width:100%!important;
+    padding:0!important;
+    margin:0!important;
+    border:0!important;
+    box-shadow:none!important;
+    font-size:10.2px!important;
+    line-height:1.2!important;
+  }
+  #agreementPreview h2{font-size:17px!important;margin:0 0 2px!important;}
+  #agreementPreview h3{font-size:11.5px!important;margin:7px 0 3px!important;padding-bottom:2px!important;}
+  #agreementPreview .meta{grid-template-columns:repeat(4,1fr)!important;gap:4px!important;margin:7px 0!important;}
+  #agreementPreview .meta div{padding:4px 5px!important;border-radius:6px!important;font-size:9.5px!important;}
+  #agreementPreview ul{margin:4px 0!important;padding-left:13px!important;}
+  #agreementPreview li{margin-bottom:1.5px!important;}
+  #agreementPreview table{font-size:9.5px!important;margin:3px 0!important;}
+  #agreementPreview th,#agreementPreview td{padding:3px 5px!important;line-height:1.15!important;}
+  #agreementPreview p{margin:3px 0!important;}
+  #agreementPreview .signature-box{margin-top:6px!important;padding-top:4px!important;gap:10px!important;}
+  #agreementPreview .signature-line{min-height:30px!important;padding-bottom:3px!important;}
+}
+
 @media(max-width:1000px){.app{flex-direction:column}.sidebar{width:100%}.cards,.service-grid,.tool-grid,.filters{grid-template-columns:1fr}.topbar{flex-direction:column}}
+
+.agreement-launch{
+  display:block;
+}
+.agreement-type-panel{
+  padding:20px;
+}
+.agreement-type-panel .panel-head{
+  margin-bottom:14px;
+}
+.agreement-type-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.agreement-type-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(250,241,226,.88));
+  border:1px solid rgba(200,162,74,.30);
+  border-radius:18px;
+  padding:14px;
+  min-height:122px;
+  box-shadow:0 10px 22px rgba(72,47,28,.07);
+  cursor:pointer;
+  transition:.22s;
+}
+.agreement-type-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(200,162,74,.65);
+  box-shadow:0 16px 30px rgba(120,80,32,.13);
+}
+.agreement-type-card .icon{
+  width:36px;height:36px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#5b4232,#c8a24a);
+  color:#fff7e5;font-size:16px;margin-bottom:10px;
+}
+.agreement-type-card h3{margin:0 0 5px;color:#2a1c15;font-size:16px}
+.agreement-type-card p{margin:0;color:#7b6b60;font-size:12px;line-height:1.38}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.form-grid .full{grid-column:1/-1}
+textarea{
+  width:100%;border:1px solid var(--line);border-radius:15px;
+  padding:13px 14px;background:#fffdf8;outline:none;color:#2a1c15;
+  min-height:92px;resize:vertical;font-family:inherit;
+}
+.agreement-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.agreement-preview{
+  background:#fffdf8;
+  border:1px solid rgba(234,223,202,.95);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:var(--shadow);
+  line-height:1.65;
+}
+.agreement-preview h2{
+  margin:0 0 8px;
+  font-family:Georgia,'Times New Roman',serif;
+  color:#2a1c15;
+}
+.agreement-preview h3{
+  margin:24px 0 10px;
+  color:#6e4d1a;
+  border-bottom:1px solid #eadfca;
+  padding-bottom:8px;
+}
+.agreement-preview .meta{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin:18px 0;
+}
+.agreement-preview .meta div{
+  border:1px solid #eadfca;
+  background:#fffaf3;
+  border-radius:14px;
+  padding:10px 12px;
+}
+.agreement-preview ul{padding-left:20px}
+.signature-box{
+  margin-top:22px;border-top:1px solid #eadfca;padding-top:18px;
+  display:grid;grid-template-columns:1fr 1fr;gap:18px;
+}
+.signature-line{
+  min-height:70px;border-bottom:1px solid #9c8a7b;
+  display:flex;align-items:flex-end;padding-bottom:8px;color:#7b6b60;
+}
+/* Agreement form compact sizing */
+#agreementFormPage .panel.no-print{
+  max-width:980px;
+  margin:0 auto 16px;
+  padding:18px;
+  border-radius:20px;
+}
+#agreementFormPage .panel-head{margin-bottom:14px}
+#agreementFormPage .panel-head h2{font-size:22px}
+#agreementFormPage .panel-head p{font-size:12.5px}
+#agreementFormPage input,
+#agreementFormPage textarea{
+  padding:11px 13px;
+  border-radius:13px;
+  font-size:13.5px;
+}
+#agreementFormPage textarea{min-height:74px}
+#agreementFormPage .form-grid{gap:10px}
+#agreementFormPage .agreement-actions{margin-top:12px}
+#agreementFormPage .btn{padding:11px 15px;border-radius:13px;font-size:13px}
+.agreement-preview{
+  max-width:900px;
+  margin:0 auto;
+  padding:24px;
+  border-radius:18px;
+  font-size:14px;
+}
+.agreement-preview h2{font-size:24px}
+.agreement-preview h3{font-size:16px;margin:18px 0 8px}
+.agreement-preview .meta{gap:8px;margin:14px 0}
+.agreement-preview .meta div{padding:8px 10px;border-radius:12px}
+.agreement-preview td,.agreement-preview th{padding:9px 10px;font-size:13px}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:white!important}
+  body *{visibility:hidden!important}
+  #agreementPreview, #agreementPreview *{visibility:visible!important}
+  #agreementPreview{
+    position:absolute!important;
+    left:0!important;
+    top:0!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    box-shadow:none!important;
+    border:0!important;
+    border-radius:0!important;
+    background:white!important;
+    font-size:11.5px!important;
+    line-height:1.45!important;
+  }
+  #agreementPreview h2{font-size:18px!important;margin:0 0 3px!important}
+  #agreementPreview h3{font-size:13px!important;margin:12px 0 5px!important;padding-bottom:4px!important}
+  #agreementPreview .meta{grid-template-columns:repeat(2,1fr)!important;gap:5px!important;margin:9px 0!important}
+  #agreementPreview .meta div{padding:5px 7px!important;border-radius:8px!important}
+  #agreementPreview ul{margin:6px 0!important;padding-left:16px!important}
+  #agreementPreview li{margin-bottom:3px!important}
+  #agreementPreview table{font-size:11px!important}
+  #agreementPreview th,#agreementPreview td{padding:4px 6px!important;line-height:1.25!important}
+  #agreementPreview p{margin:5px 0!important}
+  #agreementPreview .signature-box{margin-top:10px!important;padding-top:8px!important;gap:12px!important}
+  #agreementPreview .signature-line{min-height:42px!important;padding-bottom:4px!important}
+}
+
+/* Extra compact print mode - target 1 page */
+@media print{
+  @page{size:A4;margin:8mm!important;}
+  #agreementPreview{
+    max-width:none!important;
+    width:100%!important;
+    padding:0!important;
+    margin:0!important;
+    border:0!important;
+    box-shadow:none!important;
+    font-size:10.2px!important;
+    line-height:1.2!important;
+  }
+  #agreementPreview h2{font-size:17px!important;margin:0 0 2px!important;}
+  #agreementPreview h3{font-size:11.5px!important;margin:7px 0 3px!important;padding-bottom:2px!important;}
+  #agreementPreview .meta{grid-template-columns:repeat(4,1fr)!important;gap:4px!important;margin:7px 0!important;}
+  #agreementPreview .meta div{padding:4px 5px!important;border-radius:6px!important;font-size:9.5px!important;}
+  #agreementPreview ul{margin:4px 0!important;padding-left:13px!important;}
+  #agreementPreview li{margin-bottom:1.5px!important;}
+  #agreementPreview table{font-size:9.5px!important;margin:3px 0!important;}
+  #agreementPreview th,#agreementPreview td{padding:3px 5px!important;line-height:1.15!important;}
+  #agreementPreview p{margin:3px 0!important;}
+  #agreementPreview .signature-box{margin-top:6px!important;padding-top:4px!important;gap:10px!important;}
+  #agreementPreview .signature-line{min-height:30px!important;padding-bottom:3px!important;}
+}
+
+@media(max-width:1000px){
+  .agreement-launch,.form-grid,.agreement-preview .meta,.signature-box{grid-template-columns:1fr}
+  .agreement-type-grid{grid-template-columns:1fr}
+}
+
+
+
+/* Final print override - fill A4 page better while keeping one page */
+@media print{
+  @page{size:A4;margin:10mm!important;}
+  body{background:white!important;}
+  body *{visibility:hidden!important;}
+  #agreementPreview, #agreementPreview *{visibility:visible!important;}
+  #agreementPreview{
+    position:absolute!important;
+    left:0!important;
+    top:0!important;
+    width:100%!important;
+    max-width:none!important;
+    min-height:277mm!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+    background:white!important;
+    color:#000!important;
+    font-size:12.8px!important;
+    line-height:1.38!important;
+  }
+  #agreementPreview h2{font-size:24px!important;line-height:1.05!important;margin:0 0 2px!important;letter-spacing:.01em!important;}
+  #agreementPreview h2 + div{font-size:13px!important;font-weight:800!important;margin-bottom:8px!important;}
+  #agreementPreview h3{font-size:15px!important;margin:12px 0 6px!important;padding-bottom:4px!important;border-bottom:1px solid #c8a24a!important;color:#6c4e18!important;}
+  #agreementPreview .meta{grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin:9px 0 10px!important;}
+  #agreementPreview .meta div{padding:8px 8px!important;border-radius:7px!important;font-size:11.2px!important;line-height:1.25!important;min-height:36px!important;}
+  #agreementPreview ul{margin:6px 0 8px!important;padding-left:18px!important;}
+  #agreementPreview li{margin-bottom:3px!important;line-height:1.35!important;}
+  #agreementPreview table{font-size:13px!important;margin:5px 0 6px!important;width:100%!important;}
+  #agreementPreview th,#agreementPreview td{padding:5px 7px!important;line-height:1.25!important;}
+  #agreementPreview p{margin:5px 0!important;line-height:1.38!important;}
+  #agreementPreview .signature-box{margin-top:12px!important;padding-top:8px!important;gap:18px!important;}
+  #agreementPreview .signature-line{min-height:52px!important;padding-bottom:5px!important;}
+  #agreementPreview .signature-line + b,
+  #agreementPreview b{font-size:12.4px!important;}
+}
+
+
+/* Final compact system notice signature layout */
+.system-generated-box{
+  border:1px solid #eadfca;
+  background:#fffaf3;
+  border-radius:14px;
+  padding:14px 16px;
+  color:#5b4232;
+}
+.system-generated-box h4{
+  margin:0 0 7px;
+  color:#6e4d1a;
+  font-size:13px;
+}
+.system-generated-box p{
+  margin:0;
+  line-height:1.45;
+  font-size:13px;
+}
+@media print{
+  @page{size:A4;margin:9mm!important;}
+  #agreementPreview{
+    min-height:auto!important;
+    font-size:12.1px!important;
+    line-height:1.28!important;
+  }
+  #agreementPreview h2{font-size:22px!important;margin:0 0 1px!important;}
+  #agreementPreview h2 + div{font-size:12px!important;margin-bottom:6px!important;}
+  #agreementPreview h3{font-size:13.5px!important;margin:9px 0 4px!important;padding-bottom:3px!important;}
+  #agreementPreview .meta{gap:6px!important;margin:7px 0 8px!important;}
+  #agreementPreview .meta div{padding:6px 7px!important;min-height:31px!important;font-size:10.6px!important;}
+  #agreementPreview ul{margin:4px 0 6px!important;padding-left:16px!important;}
+  #agreementPreview li{margin-bottom:2px!important;line-height:1.25!important;}
+  #agreementPreview table{font-size:12px!important;margin:4px 0 5px!important;}
+  #agreementPreview th,#agreementPreview td{padding:4px 6px!important;line-height:1.18!important;}
+  #agreementPreview p{margin:4px 0!important;line-height:1.28!important;}
+  #agreementPreview .signature-box{grid-template-columns:1fr 1fr!important;margin-top:8px!important;padding-top:6px!important;gap:16px!important;}
+  #agreementPreview .signature-line{min-height:44px!important;padding-bottom:4px!important;}
+  #agreementPreview .system-generated-box{padding:10px 12px!important;border-radius:8px!important;}
+  #agreementPreview .system-generated-box h4{font-size:12px!important;margin:0 0 4px!important;}
+  #agreementPreview .system-generated-box p{font-size:11px!important;line-height:1.3!important;margin:0!important;}
+}
+
 </style>
 </head>
 
@@ -304,20 +598,66 @@ td{
     </section>
 
     <section id="tools" class="page hidden">
-      <div class="tool-grid">
-        <div class="panel">
-          <h2>Consultation Fee Calculator</h2><br>
-          <select id="feeType"><option value="personal">Personal Loan</option><option value="sme">SME Loan</option><option value="pump">Pump Saving</option><option value="settlement">Settlement</option></select><br><br>
-          <input id="amount" type="number" placeholder="Enter amount"><br><br>
-          <button class="btn" onclick="calcFee()">Calculate</button>
-          <div class="result" id="feeResult">Result will show here</div>
+      <div id="toolsHome">
+        <div class="agreement-launch">
+          <div class="panel agreement-type-panel">
+            <div class="panel-head">
+              <div><h2>Select Agreement Type</h2><p>Choose the form you want to create.</p></div>
+            </div>
+            <div class="agreement-type-grid">
+              <div class="agreement-type-card" onclick="openAgreementForm('SME Loan')"><div class="icon">💼</div><h3>SME Loan</h3><p>Business financing consultation agreement.</p></div>
+              <div class="agreement-type-card" onclick="openAgreementForm('Personal Loan')"><div class="icon">👤</div><h3>Personal Loan</h3><p>Personal financing consultation agreement.</p></div>
+              <div class="agreement-type-card" onclick="openAgreementForm('Settlement')"><div class="icon">📋</div><h3>Settlement</h3><p>Settlement / restructuring consultation agreement.</p></div>
+              <div class="agreement-type-card" onclick="openAgreementForm('Savings Proof')"><div class="icon">💰</div><h3>Savings Proof</h3><p>Saving fund / source of fund support agreement.</p></div>
+            </div>
+          </div>
         </div>
-        <div class="panel">
-          <h2>Quick Eligibility Checker</h2><br>
-          <input id="income" type="number" placeholder="Monthly Income"><br><br>
-          <input id="commitment" type="number" placeholder="Monthly Commitment"><br><br>
-          <button class="btn" onclick="checkEligibility()">Check</button>
-          <div class="result" id="eligibilityResult">Result will show here</div>
+
+        <div class="tool-grid" style="margin-top:18px">
+          <div class="panel">
+            <h2>Consultation Fee Calculator</h2><br>
+            <select id="feeType"><option value="personal">Personal Loan</option><option value="sme">SME Loan</option><option value="pump">Pump Saving</option><option value="settlement">Settlement</option></select><br><br>
+            <input id="amount" type="number" placeholder="Enter amount"><br><br>
+            <button class="btn" onclick="calcFee()">Calculate</button>
+            <div class="result" id="feeResult">Result will show here</div>
+          </div>
+          <div class="panel">
+            <h2>Quick Eligibility Checker</h2><br>
+            <input id="income" type="number" placeholder="Monthly Income"><br><br>
+            <input id="commitment" type="number" placeholder="Monthly Commitment"><br><br>
+            <button class="btn" onclick="checkEligibility()">Check</button>
+            <div class="result" id="eligibilityResult">Result will show here</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="agreementFormPage" class="hidden">
+        <div class="panel no-print">
+          <div class="panel-head">
+            <div>
+              <h2 id="agreementFormTitle">Agreement Form</h2>
+              <p>Fill in customer information and generate the agreement preview.</p>
+            </div>
+            <button class="btn secondary" onclick="backToToolsHome()">← Back</button>
+          </div>
+
+          <div class="form-grid">
+            <input id="agCustomerName" placeholder="Customer Name">
+            <input id="agIC" placeholder="IC Number">
+            <input id="agContact" placeholder="Contact Number">
+            <input id="agDate" type="date">
+            <textarea id="agRemarks" class="full" placeholder="Remarks"></textarea>
+          </div>
+
+          <div class="agreement-actions">
+            <button class="btn" onclick="generateAgreementPreview()">Generate Preview</button>
+            <button class="btn secondary" onclick="printAgreement()">Print / Save PDF</button>
+            <button class="btn secondary" onclick="clearAgreementForm()">Clear</button>
+          </div>
+        </div>
+
+        <div id="agreementPreview" class="agreement-preview">
+          <div class="empty">Please fill in the form and click Generate Preview.</div>
         </div>
       </div>
     </section>
@@ -629,6 +969,148 @@ function goBack(){
 
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") goBack(); });
 
+
+let currentAgreementType = "Personal Loan";
+
+function openAgreementForm(type){
+  currentAgreementType = type;
+  document.getElementById("toolsHome").classList.add("hidden");
+  document.getElementById("agreementFormPage").classList.remove("hidden");
+  document.getElementById("agreementFormTitle").innerText = type + " Agreement Form";
+  if(!document.getElementById("agDate").value){
+    document.getElementById("agDate").value = new Date().toISOString().slice(0,10);
+  }
+  generateAgreementPreview();
+}
+
+function backToToolsHome(){
+  document.getElementById("agreementFormPage").classList.add("hidden");
+  document.getElementById("toolsHome").classList.remove("hidden");
+}
+
+function serviceDescription(type){
+  if(type === "SME Loan") return "SME loan consultation, business financing advisory, documentation arrangement, and loan application related matters.";
+  if(type === "Settlement") return "settlement consultation, restructuring advisory, documentation arrangement, and settlement related matters.";
+  if(type === "Savings Proof") return "savings proof arrangement, source of fund consultation, documentation support, and related advisory matters.";
+  return "personal loan consultation, documentation arrangement, and loan application related matters.";
+}
+
+function moneyDisplay(v){
+  if(!v) return "________________";
+  const n = Number(String(v).replace(/[^0-9.]/g,""));
+  if(!isNaN(n) && n > 0) return "RM " + n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  return safe(v);
+}
+
+function generateAgreementPreview(){
+  const name = agCustomerName.value || "________________________";
+  const ic = agIC.value || "________________________";
+  const contact = agContact.value || "________________";
+  const date = agDate.value || "________________";
+  const remarks = agRemarks.value ? safe(agRemarks.value).replace(/\n/g,"<br>") : "__________________________________________________________<br>__________________________________________________________<br>__________________________________________________________";
+
+  agreementPreview.innerHTML = `
+    <h2>JC WEALTH ADVISORY</h2>
+    <div style="color:#7b6b60;font-weight:850">${safe(currentAgreementType).toUpperCase()} CONSULTATION AGREEMENT</div>
+
+    <div class="meta">
+      <div><b>Customer Name</b><br>${safe(name)}</div>
+      <div><b>Date</b><br>${safe(date)}</div>
+      <div><b>IC Number</b><br>${safe(ic)}</div>
+      <div><b>Contact Number</b><br>${safe(contact)}</div>
+    </div>
+
+    <h3>Consultation Agreement</h3>
+    <ul>
+      <li>The Company will assist in ${safe(serviceDescription(currentAgreementType))}</li>
+      <li>No consultation fees shall be charged if the application is unsuccessful.</li>
+      <li>Upon successful approval and disbursement, the Customer agrees to transfer the agreed Consultation Fees within twelve (12) hours after receiving the funds.</li>
+      <li>The Consultation Fees shall be calculated based on the final approved/disbursed amount.</li>
+      <li>The Customer agrees not to appoint other agencies, consultants, bankers, or submit the same application independently without prior written consent from the Company throughout the three (3) months service period.</li>
+      <li>In the event the application is approved but the Customer decides not to proceed with the signing or completion of the facility without valid reason, the Customer agrees that a consultation and processing fee of RM2,000 may be imposed to compensate for the work, consultation, documentation, and submission services rendered by the Company.</li>
+      <li>The Customer agrees to provide complete and accurate information/documents required throughout the application process.</li>
+      <li>Approval is subject to the respective financial institution’s final assessment and approval.</li>
+      <li>Electronic or digital signatures shall be considered valid and enforceable for this agreement.</li>
+      <li>Failure to make payment within the agreed timeline may result in further action deemed necessary by the Company.</li>
+      <li>All customer information and documents shall be kept private and confidential by the Company.</li>
+    </ul>
+
+    <h3>Consultation Fees Schedule</h3>
+    <table>
+      <thead><tr><th>Approved Amount</th><th>Estimated Consultation Fees</th></tr></thead>
+      <tbody>
+        <tr><td>RM50,000 and below</td><td>15%</td></tr>
+        <tr><td>RM100,000 and below</td><td>10%</td></tr>
+        <tr><td>RM200,000 and below</td><td>8%</td></tr>
+        <tr><td>RM200,000 above</td><td>To be discussed separately</td></tr>
+      </tbody>
+    </table>
+    <p>Final consultation fees are subject to mutual agreement based on the complexity of the case.</p>
+
+    <h3>Remarks</h3>
+    <p>${remarks}</p>
+
+    <h3>Bank Details</h3>
+    <p><b>Company Name:</b> JC Wealth Advisory<br>
+    <b>Bank:</b> Hong Leong Bank<br>
+    <b>Account Number:</b> 39500355287</p>
+
+    <h3>Acknowledgement & Signature</h3>
+    <p>I/We hereby confirm that I/we fully understand and agree to all terms and conditions stated above.</p>
+    <div class="signature-box">
+      <div>
+        <div class="signature-line">Customer Signature</div>
+        <p><b>Name:</b> ${safe(name)}<br><b>IC Number:</b> ${safe(ic)}</p>
+      </div>
+      <div class="system-generated-box">
+        <h4>System Generated Notice</h4>
+        <p>This agreement is electronically generated by JC Wealth Advisory and remains valid upon customer acknowledgement and signature.</p>
+      </div>
+    </div>
+  `;
+}
+
+function printAgreement(){
+  generateAgreementPreview();
+  const content = document.getElementById("agreementPreview").innerHTML;
+  const w = window.open("", "_blank");
+  const printCSS = `
+    @page{size:A4;margin:8mm;}
+    *{box-sizing:border-box;}
+    html,body{margin:0;padding:0;background:#fff;color:#000;font-family:Arial,sans-serif;}
+    body{width:194mm;height:281mm;overflow:hidden;}
+    .print-paper{width:194mm;height:281mm;padding:0;display:flex;flex-direction:column;}
+    h2{font-family:Georgia,'Times New Roman',serif;font-size:29px;line-height:1.02;margin:0 0 2px;color:#2a1c15;}
+    h2 + div{font-size:13.5px!important;font-weight:850!important;color:#111!important;margin-bottom:10px!important;}
+    h3{font-size:15px;line-height:1.1;margin:12px 0 6px;color:#6c4e18;border-bottom:1.3px solid #c8a24a;padding-bottom:4px;}
+    .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 12px;}
+    .meta div{border:1px solid #eadfca;background:#fffdf8;border-radius:8px;padding:8px 9px;font-size:11.8px;line-height:1.28;min-height:40px;}
+    ul{margin:6px 0 10px;padding-left:18px;font-size:12.7px;line-height:1.35;}
+    li{margin-bottom:3.4px;}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin:5px 0 7px;}
+    th{color:#6c4e18;text-align:left;font-weight:850;padding:5px 7px;border-bottom:1px solid #eadfca;}
+    td{padding:5px 7px;border-bottom:1px solid #eadfca;line-height:1.25;}
+    p{font-size:12.4px;line-height:1.35;margin:5px 0;}
+    .signature-box{margin-top:auto;border-top:1px solid #eadfca;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
+    .signature-line{height:62px;border-bottom:1px solid #9c8a7b;display:flex;align-items:flex-end;padding-bottom:6px;font-size:12.2px;color:#333;}
+    .system-generated-box{border:1px solid #eadfca;background:#fffaf3;border-radius:9px;padding:12px 13px;color:#5b4232;min-height:86px;}
+    .system-generated-box h4{margin:0 0 6px;color:#6e4d1a;font-size:13px;}
+    .system-generated-box p{margin:0;font-size:11.8px;line-height:1.35;}
+    @media print{html,body{width:194mm;height:281mm;overflow:hidden;} .print-paper{page-break-after:avoid;page-break-inside:avoid;}}
+  `;
+  w.document.open();
+  w.document.write(`<!DOCTYPE html><html><head><title>JC Agreement</title><style>${printCSS}</style></head><body><div class="print-paper">${content}</div></body></html>`);
+  w.document.close();
+  w.focus();
+  setTimeout(()=>{ w.print(); }, 300);
+}
+
+function clearAgreementForm(){
+  ["agCustomerName","agIC","agContact","agLoanAmount","agFee","agRemarks"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("agDate").value = new Date().toISOString().slice(0,10);
+  generateAgreementPreview();
+}
+
 function calcFee(){
   let type=feeType.value, amt=Number(amount.value||0), fee=0;
   if(type==="personal"){ if(amt<=50000) fee=amt*.15; else if(amt<=100000) fee=amt*.10; else if(amt<=200000) fee=amt*.08; else fee=amt*.06; fee=Math.max(fee,3000); }
@@ -648,3 +1130,32 @@ loadFromGoogleSheet();
 </script>
 </body>
 </html>
+
+<!-- One-page print safety patch -->
+<style>
+@media print{
+  @page{size:A4;margin:6mm!important;}
+  html,body{height:auto!important;overflow:hidden!important;background:white!important;}
+  .sidebar,.topbar,.panel.no-print,.agreement-launch,.agreement-type-panel,.agreement-actions{display:none!important;}
+  .app,.main,#tools,#agreementFormPage{display:block!important;min-height:0!important;padding:0!important;margin:0!important;}
+  .page{display:none!important;}
+  #tools,#agreementFormPage{display:block!important;}
+  #agreementPreview{display:block!important;visibility:visible!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;background:white!important;font-size:11.2px!important;line-height:1.18!important;page-break-after:avoid!important;page-break-inside:avoid!important;}
+  #agreementPreview *{visibility:visible!important;}
+  #agreementPreview h2{font-size:25px!important;line-height:1!important;margin:0 0 1px!important;}
+  #agreementPreview h2 + div{font-size:12px!important;margin-bottom:7px!important;color:#111!important;}
+  #agreementPreview h3{font-size:13px!important;margin:8px 0 4px!important;padding-bottom:3px!important;line-height:1.05!important;}
+  #agreementPreview .meta{grid-template-columns:repeat(4,1fr)!important;gap:6px!important;margin:7px 0 8px!important;}
+  #agreementPreview .meta div{padding:6px 7px!important;min-height:31px!important;font-size:10.5px!important;line-height:1.18!important;border-radius:7px!important;}
+  #agreementPreview ul{margin:4px 0 6px!important;padding-left:15px!important;font-size:11.3px!important;line-height:1.18!important;}
+  #agreementPreview li{margin-bottom:1.6px!important;line-height:1.18!important;}
+  #agreementPreview table{font-size:11.5px!important;margin:3px 0 4px!important;}
+  #agreementPreview th,#agreementPreview td{padding:3px 6px!important;line-height:1.12!important;}
+  #agreementPreview p{font-size:11.2px!important;line-height:1.2!important;margin:3px 0!important;}
+  #agreementPreview .signature-box{grid-template-columns:1fr 1fr!important;margin-top:6px!important;padding-top:6px!important;gap:14px!important;}
+  #agreementPreview .signature-line{height:42px!important;min-height:42px!important;padding-bottom:4px!important;}
+  #agreementPreview .system-generated-box{padding:9px 10px!important;border-radius:8px!important;}
+  #agreementPreview .system-generated-box h4{font-size:11.5px!important;margin:0 0 4px!important;}
+  #agreementPreview .system-generated-box p{font-size:10.5px!important;line-height:1.22!important;margin:0!important;}
+}
+</style>
